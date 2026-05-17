@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://bhaaxe2y81d4q"]
+
+[ext_resource type="PackedScene" uid="uid://ni7ooof4sh8q" path="res://Scenes/Ship.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dhlf1d4apfcqg" path="res://Scenes/Ship_Bullet.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://cb07gjwcnbr06" path="res://Scenes/Basic_enemy_ship.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://2eqllorurnbv" path="res://Scenes/Basic_enemy_ship_parry.tscn" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://fckx1utwalvy" path="res://Scripts/Enemy_spawner.tres.gd" id="5_kry3j"]
+[ext_resource type="AudioStream" uid="uid://b1i0ri7eco56q" path="res://Assets/Music/Space farer.wav" id="6_21xkr"]
+
+[sub_resource type="GDScript" id="GDScript_8gbba"]
+script/source = "extends Label
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	var player = get_tree().get_first_node_in_group(\"player\")
+	if player:
+		text = \"Health: \" + str(player.current_health) + \"/\" + str(player.max_health)
+"
+
+[node name="Main" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(70, 315)
+bullet_scene = ExtResource("2_bo1nx")
+
+[node name="HealthLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "HEALTH:"
+script = SubResource("GDScript_8gbba")
+
+[node name="EnemyWaveGenerator" type="Node2D" parent="."]
+script = ExtResource("5_kry3j")
+Basic_enemy_ship_scene = ExtResource("3_8gbba")
+Basic_enemy_ship_parry_scene = ExtResource("4_jjvhh")
+
+[node name="SpaceFarer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_21xkr")
+volume_db = 10.0
+autoplay = true
+bus = &"Music"

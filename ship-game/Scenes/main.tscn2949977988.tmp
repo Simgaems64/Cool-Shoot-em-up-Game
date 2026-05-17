@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhaaxe2y81d4q"]
+
+[ext_resource type="PackedScene" uid="uid://ni7ooof4sh8q" path="res://Scenes/Ship.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dhlf1d4apfcqg" path="res://Scenes/Ship_Bullet.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://cb07gjwcnbr06" path="res://Scenes/Bad_dude.tscn" id="3_8gbba"]
+
+[node name="Main" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(70, 315)
+bullet_scene = ExtResource("2_bo1nx")
+
+[node name="Area2D" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(1195, 334)
+
+[node name="Area2D2" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(1250, 140)
+
+[node name="Area2D3" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(1235, 518)

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsfypegrhkn1p"]
+
+[ext_resource type="Texture2D" uid="uid://c6wrpyqc637pe" path="res://Assets/Shot_Pellet_PlaceHolder_Evil.png" id="1_a4ogl"]
+[ext_resource type="Script" uid="uid://qvbw48ipqxkf" path="res://Scripts/Enemy_bullet.tres.gd" id="1_g3t4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3t4y"]
+size = Vector2(27, 28)
+
+[node name="Enemy Bullet" type="Area2D"]
+collision_layer = 8
+script = ExtResource("1_g3t4y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_a4ogl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g3t4y")

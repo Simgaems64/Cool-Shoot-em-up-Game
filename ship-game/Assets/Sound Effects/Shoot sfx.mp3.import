@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cc8h3bydpdpy0"
+path="res://.godot/imported/Shoot sfx.mp3-e74de7247907462dc2101511485f5479.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/Shoot sfx.mp3"
+dest_files=["res://.godot/imported/Shoot sfx.mp3-e74de7247907462dc2101511485f5479.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

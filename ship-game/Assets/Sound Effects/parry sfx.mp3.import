@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cs52x010uxruv"
+path="res://.godot/imported/parry sfx.mp3-98c151523d6023faca5cf083b6315f35.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/parry sfx.mp3"
+dest_files=["res://.godot/imported/parry sfx.mp3-98c151523d6023faca5cf083b6315f35.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://cb07gjwcnbr06"]
+
+[ext_resource type="Script" uid="uid://c1grvv7gtqayd" path="res://Scripts/Basic_enemy_ship.gd" id="1_htmk6"]
+[ext_resource type="PackedScene" uid="uid://dsfypegrhkn1p" path="res://Scenes/Enemy_bullet.tscn" id="2_iw32n"]
+[ext_resource type="Texture2D" uid="uid://b7541m0rek0f8" path="res://Assets/Death_explosion_placeholder.png" id="3_1duws"]
+[ext_resource type="Texture2D" uid="uid://bu317ykjtadlt" path="res://Assets/Basic_enemy_ship.png" id="3_iw32n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qci2"]
+atlas = ExtResource("3_1duws")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxvlf"]
+atlas = ExtResource("3_1duws")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s6kj"]
+atlas = ExtResource("3_1duws")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksap2"]
+atlas = ExtResource("3_1duws")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wlvl2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qci2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxvlf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6s6kj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksap2")
+}],
+"loop": false,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_iw32n")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhpgt"]
+size = Vector2(48, 48)
+
+[node name="Enemy" type="Area2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_htmk6")
+initial_speed = 500.0
+enemy_bullet_scene = ExtResource("2_iw32n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_wlvl2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_bhpgt")

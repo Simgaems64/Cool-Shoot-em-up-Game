@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhlf1d4apfcqg"]
+
+[ext_resource type="Texture2D" uid="uid://lo5h1tgiltkp" path="res://Assets/Shot_Pellet_PlaceHolder.png" id="1_bgtt2"]
+
+[sub_resource type="GDScript" id="GDScript_x8qip"]
+script/source = "extends Area2D
+
+@export var speed: float = 500.0
+
+func _ready() -> void:
+	# Add to bullet group
+	add_to_group(\"bullet\")
+	
+	# Connect to detect when bullet hits something
+	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
+
+func _physics_process(delta: float) -> void:
+	# Move bullet forward
+	position.x += speed * delta
+	
+	# Delete bullet when it goes off screen
+	if position.x < -100:
+		queue_free()
+
+func _on_body_entered(body: Node2D) -> void:
+	# Handle collision with enemies/obstacles
+	queue_free()
+
+func _on_area_entered(area: Area2D) -> void:
+	# Handle collision with enemy areas
+	queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f75h3"]
+size = Vector2(27, 28)
+
+[node name="Bullet" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = SubResource("GDScript_x8qip")
+speed = 700.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_bgtt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_f75h3")
